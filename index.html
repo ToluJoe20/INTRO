@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A beautiful, interactive glassmorphic login and sign up form with dynamic validations, button ripples, and theme switching.">
+  <title>Premium Glassmorphic Authentication Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Gradients -->
+  <div class="bg-gradients">
+    <div class="gradient-extra"></div>
+  </div>
+
+  <!-- SVG Icon Library (Inline Sprite for Instant Loading & Full Styling Control) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+    <!-- Theme Toggle Icons -->
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+    </symbol>
+    
+    <!-- Input Fields Icons -->
+    <symbol id="icon-user" viewBox="0 0 24 24">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+      <circle cx="12" cy="7" r="4"></circle>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24">
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+      <polyline points="22,6 12,13 2,6"></polyline>
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+    </symbol>
+    
+    <!-- Eye Visibility Icons -->
+    <symbol id="icon-eye-on" viewBox="0 0 24 24">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </symbol>
+    <symbol id="icon-eye-off" viewBox="0 0 24 24">
+      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+      <line x1="1" y1="1" x2="23" y2="23"></line>
+    </symbol>
+    
+    <!-- Form Decorations -->
+    <symbol id="icon-logo" viewBox="0 0 24 24">
+      <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+      <polyline points="2 17 12 22 22 17"></polyline>
+      <polyline points="2 12 12 17 22 12"></polyline>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </symbol>
+    
+    <!-- Social Login Icons -->
+    <symbol id="icon-google" viewBox="0 0 24 24">
+      <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+      <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+      <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+      <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.11.82-.26.82-.577v-2.234c-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22v3.293c0 .319.22.694.825.576C20.565 21.795 24 17.3 24 12c0-6.63-5.37-12-12-12z"/>
+    </symbol>
+    
+    <!-- Toast Feedback Icons -->
+    <symbol id="icon-toast-success" viewBox="0 0 24 24">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </symbol>
+    <symbol id="icon-toast-error" viewBox="0 0 24 24">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </symbol>
+    <symbol id="icon-toast-close" viewBox="0 0 24 24">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="16" x2="12" y2="12"></line>
+      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+    </symbol>
+  </svg>
+
+  <!-- Theme Toggle Floating Element -->
+  <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle Light/Dark Theme">
+    <svg class="moon-icon"><use href="#icon-moon"></use></svg>
+    <svg class="sun-icon"><use href="#icon-sun"></use></svg>
+  </button>
+
+  <!-- Main Login Card Grid -->
+  <main class="auth-card">
+    
+    <!-- Left Banner Area -->
+    <section class="banner-panel">
+      <div class="banner-content">
+        <div class="banner-logo">
+          <svg><use href="#icon-logo"></use></svg>
+          <span>Antigravity Portal</span>
+        </div>
+        <h1 class="banner-title">Elevate Your Development Workflow</h1>
+        <p class="banner-desc">Access next-generation tooling, real-time code collaboration, and state-of-the-art developer assistance environments.</p>
+      </div>
+    </section>
+
+    <!-- Right Interaction Area (Forms Side) -->
+    <section class="forms-panel">
+      <div class="forms-slider" id="forms-slider">
+        
+        <!-- Form 1: Sign In -->
+        <div class="form-box login">
+          <div class="form-header">
+            <h2 class="form-title">Welcome back</h2>
+            <p class="form-subtitle">Don't have an account? <a href="#" id="go-to-register">Sign up for free</a></p>
+          </div>
+
+          <form id="login-form" class="form-grid" novalidate>
+            <!-- Email -->
+            <div class="form-group">
+              <div class="input-container">
+                <svg class="input-icon-left"><use href="#icon-mail"></use></svg>
+                <input type="email" id="login-email" class="input-field" placeholder=" " required autocomplete="email">
+                <label for="login-email">Email Address</label>
+              </div>
+              <div class="error-message" id="login-email-error"></div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <div class="input-container">
+                <svg class="input-icon-left"><use href="#icon-lock"></use></svg>
+                <input type="password" id="login-password" class="input-field" placeholder=" " required autocomplete="current-password">
+                <label for="login-password">Password</label>
+                <button type="button" class="password-toggle" data-target="login-password" aria-label="Toggle Password Visibility">
+                  <svg class="eye-on"><use href="#icon-eye-on"></use></svg>
+                  <svg class="eye-off"><use href="#icon-eye-off"></use></svg>
+                </button>
+              </div>
+              <div class="error-message" id="login-password-error"></div>
+            </div>
+
+            <!-- Options -->
+            <div class="form-options">
+              <label class="remember-me">
+                <input type="checkbox" id="login-remember">
+                <span class="checkbox-custom">
+                  <svg><use href="#icon-check"></use></svg>
+                </span>
+                Remember me
+              </label>
+              <a href="#" class="forgot-password" id="forgot-password-link">Forgot password?</a>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="login-submit-btn">
+                <span class="btn-text">Sign In</span>
+              </button>
+              
+              <div class="form-divider">or continue with</div>
+              
+              <div class="social-actions">
+                <button type="button" class="btn btn-social google-btn" id="login-google">
+                  <svg><use href="#icon-google"></use></svg> Google
+                </button>
+                <button type="button" class="btn btn-social github-btn" id="login-github">
+                  <svg><use href="#icon-github"></use></svg> GitHub
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Form 2: Sign Up -->
+        <div class="form-box register">
+          <div class="form-header">
+            <h2 class="form-title">Create account</h2>
+            <p class="form-subtitle">Already have an account? <a href="#" id="go-to-login">Sign in</a></p>
+          </div>
+
+          <form id="register-form" class="form-grid" novalidate>
+            <!-- Full Name -->
+            <div class="form-group">
+              <div class="input-container">
+                <svg class="input-icon-left"><use href="#icon-user"></use></svg>
+                <input type="text" id="register-name" class="input-field" placeholder=" " required autocomplete="name">
+                <label for="register-name">Full Name</label>
+              </div>
+              <div class="error-message" id="register-name-error"></div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <div class="input-container">
+                <svg class="input-icon-left"><use href="#icon-mail"></use></svg>
+                <input type="email" id="register-email" class="input-field" placeholder=" " required autocomplete="email">
+                <label for="register-email">Email Address</label>
+              </div>
+              <div class="error-message" id="register-email-error"></div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <div class="input-container">
+                <svg class="input-icon-left"><use href="#icon-lock"></use></svg>
+                <input type="password" id="register-password" class="input-field" placeholder=" " required autocomplete="new-password">
+                <label for="register-password">Password</label>
+                <button type="button" class="password-toggle" data-target="register-password" aria-label="Toggle Password Visibility">
+                  <svg class="eye-on"><use href="#icon-eye-on"></use></svg>
+                  <svg class="eye-off"><use href="#icon-eye-off"></use></svg>
+                </button>
+              </div>
+              
+              <!-- Password Strength Bar -->
+              <div class="password-strength" id="password-strength-container">
+                <div class="strength-bars">
+                  <div class="strength-bar" id="strength-bar-1"></div>
+                  <div class="strength-bar" id="strength-bar-2"></div>
+                  <div class="strength-bar" id="strength-bar-3"></div>
+                </div>
+                <div class="strength-text" id="strength-text">Strength: Password required</div>
+              </div>
+              
+              <div class="error-message" id="register-password-error"></div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group">
+              <div class="input-container">
+                <svg class="input-icon-left"><use href="#icon-lock"></use></svg>
+                <input type="password" id="register-confirm-password" class="input-field" placeholder=" " required autocomplete="new-password">
+                <label for="register-confirm-password">Confirm Password</label>
+                <button type="button" class="password-toggle" data-target="register-confirm-password" aria-label="Toggle Password Visibility">
+                  <svg class="eye-on"><use href="#icon-eye-on"></use></svg>
+                  <svg class="eye-off"><use href="#icon-eye-off"></use></svg>
+                </button>
+              </div>
+              <div class="error-message" id="register-confirm-password-error"></div>
+            </div>
+
+            <!-- Terms and Conditions -->
+            <div class="form-options">
+              <label class="remember-me">
+                <input type="checkbox" id="register-agree" required>
+                <span class="checkbox-custom">
+                  <svg><use href="#icon-check"></use></svg>
+                </span>
+                I agree to the Terms & Privacy
+              </label>
+            </div>
+            <div class="error-message" id="register-agree-error" style="margin-top: -8px;"></div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="register-submit-btn">
+                <span class="btn-text">Create Account</span>
+              </button>
+              
+              <div class="form-divider">or sign up with</div>
+              
+              <div class="social-actions">
+                <button type="button" class="btn btn-social google-btn" id="register-google">
+                  <svg><use href="#icon-google"></use></svg> Google
+                </button>
+                <button type="button" class="btn btn-social github-btn" id="register-github">
+                  <svg><use href="#icon-github"></use></svg> GitHub
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification Center -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
